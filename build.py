@@ -102,7 +102,7 @@ home += f"""<section id="ask" class="wrap" aria-label="Disclosure demo">
 <div class="ask-act"><button id="ask-go" data-u="Post" data-d="Get answer">Post</button><p id="ask-msg" role="status"></p></div></form>
 <div class="ask-answer"><h3 class="only-d">AI-written answer</h3><div class="ask-box"><p id="ask-empty" class="only-d">Your answer will appear here, with buttons to copy it.</p><div id="ask-out"></div></div></div>
 <p class="ask-notes only-d">Questions go to Google Gemini and the Tavily search service. Don't paste personal or confidential information.</p>
-<div class="demo-bar"><p><b>AI demo.</b> AI writes this text, using outside services.</p><label>View <select id="ask-view"><option value="u" selected>Undisclosed</option><option value="d">Disclosed</option></select></label></div>
+<div class="demo-bar"><p><b></b></p><label><select id="ask-view"><option value="u" selected>Undisclosed</option><option value="d">Disclosed</option></select></label></div>
 </div></section>"""
 (R / "index.html").write_text(shell(SITE, "Study notes on fintech, platforms, payments, InsurTech, lending, regulation and business analysis, with keyword search, a linked topic index and guides to structuring exam answers.", home, "index.html", scripts='<script src="assets/ask.js"></script>'), encoding="utf8")
 
