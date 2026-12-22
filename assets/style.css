@@ -118,3 +118,5 @@ footer a{color:#fff}footer p{margin:0;max-width:60ch}
 .ask-src{padding-left:26px;margin:0}.ask-src li{margin-bottom:8px}.ask-src small{display:block;color:var(--mute);font-size:.84rem}
 .ask-notes{font-size:.92rem;color:var(--mute);margin:14px 0 0}
 @media(max-width:600px){.ask{padding:18px 16px}.ask #ask-go{width:100%}#ask-msg{flex-basis:100%}#ask-msg:empty{display:none}}
+.ask-answer{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.ask-answer>h3{margin:0 0 6px;font-size:1.25rem}#ask-empty{margin:0;padding:22px 18px;border:1.5px dashed #6f6a67;border-radius:4px;color:var(--mute)}
+#ask-out article:first-child{margin-top:8px;padding-top:0;border-top:0}

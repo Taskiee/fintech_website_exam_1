@@ -96,7 +96,7 @@ home += f"""<section id="ask" class="wrap" aria-labelledby="ask-h"><div class="a
 <textarea id="ask-i" maxlength="6000">{esc(ASK)}</textarea></details>
 <div id="ask-codebox" hidden style="margin-top:16px"><label for="ask-code">Passcode</label><input type="password" id="ask-code" autocomplete="off"></div>
 <div class="ask-act"><button id="ask-go">Get answer</button><label class="ask-check"><input type="checkbox" id="ask-web" checked>Search the web</label><button type="button" id="ask-reset">Reset instructions</button><p id="ask-msg" role="status"></p></div></form>
-<div id="ask-out"></div><p class="ask-notes">Questions go to Google Gemini and the Tavily search service. Don't paste personal or confidential information.</p></div></section>"""
+<div class="ask-answer"><h3>Answer</h3><p id="ask-empty">Your answer will appear here, with buttons to copy it.</p><div id="ask-out"></div></div><p class="ask-notes">Questions go to Google Gemini and the Tavily search service. Don't paste personal or confidential information.</p></div></section>"""
 (R / "index.html").write_text(shell(SITE, "Study notes on fintech, platforms, payments, InsurTech, lending, regulation and business analysis, with keyword search, a linked topic index and guides to structuring exam answers.", home, "index.html", scripts='<script src="assets/ask.js"></script>'), encoding="utf8")
 
 idx = f'<div class="pagehead"><div class="wrap"><h1>Index</h1><p>Every topic and section. Select a title for the page, or a section to go straight to it.</p><div class="jump">' + "".join(f'<a href="#{gid(g)}">{esc(g)}</a>' for g in groups) + '</div></div></div><div class="wrap idx">'

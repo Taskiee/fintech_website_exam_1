@@ -80,6 +80,7 @@ function add(question, r) {
   const srcText = used.map(s => `[${s.n}] ${s.title}: ${s.url}`).join("\n");
   withLinks.onclick = () => copy(body + (used.length ? "<h4>Sources</h4>" + used.map(s => `<p>[${s.n}] <a href="${esc(s.url)}">${esc(s.title)}</a>: ${esc(s.url)}</p>`).join("") : ""), plain(r.answer) + (srcText ? "\n\nSources\n" + srcText : ""), withLinks);
   only.onclick = () => copy(bare, plain(r.answer).replace(/\s?\[\d+\]/g, ""), only);
+  $("ask-empty").hidden = true;
   out.prepend(a);
   a.focus({ preventScroll: true });
   a.scrollIntoView({ block: "start" });
@@ -92,7 +93,7 @@ form.addEventListener("submit", async e => {
   const question = q.value.trim();
   if (!question) { msg.textContent = "Type a question first."; q.focus(); return; }
   busy = true; go.disabled = true; msg.className = "";
-  const t0 = Date.now(), tick = () => msg.textContent = `Writing the answer… ${Math.round((Date.now() - t0) / 1000)} s`;
+  const t0 = Date.now(), tick = () => msg.textContent = `Writing the answer… ${Math.round((Date.now() - t0) / 1000)} s. This can take up to a minute.`;
   tick(); const timer = setInterval(tick, 1000);
   let r, err = "";
   try {

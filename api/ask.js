@@ -45,6 +45,14 @@ Follow the student's instructions on structure, length and tone. These rules com
 - Start with the answer itself, with no preamble. Do not add a source list, because the page adds it.`;
 
 async function write(model, body, ms) {
+  try { return await call(model, body, ms); }
+  catch (e) {
+    if (e.status !== 400 || !/think/i.test(e.message)) throw e;
+    const { thinkingConfig, ...generationConfig } = body.generationConfig;
+    return call(model, { ...body, generationConfig }, ms);
+  }
+}
+async function call(model, body, ms) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST", signal: AbortSignal.timeout(ms),
     headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body: JSON.stringify(body)
@@ -85,24 +93,36 @@ module.exports = async (req, res) => {
     generationConfig: { maxOutputTokens: 8192, thinkingConfig: { thinkingLevel: "low" } }
   };
 
-  let last;
-  for (const [i, model] of MODELS.entries()) {
-    const left = 56000 - (Date.now() - start);
-    if (left < 4000) break;
-    try {
-      const { text, cut } = await write(model, body, i === MODELS.length - 1 ? left : Math.min(left, 34000));
-      const answer = text.replace(/\[([^\]]+)\]\(https?:[^)]*\)/g, "$1").replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (m, l) => l.split(",").map(Number).filter(n => sources[n - 1]).map(n => `[${n}]`).join(""));
-      if (cut) warning = (warning + " The answer reached the length limit. Ask it to continue.").trim();
-      return res.status(200).json({
-        answer, model, warning,
-        sources: sources.map((s, n) => ({ n: n + 1, title: s.title, url: s.url, cited: answer.includes(`[${n + 1}]`) })),
-        notes: notes.slice(0, 4).map(n => ({ title: n.h, url: n.u }))
+  // Start the first model. Start the next one as soon as a model fails, or after 15 seconds of waiting. The first answer wins.
+  const errors = [];
+  const win = await new Promise(done => {
+    let next = 0, running = 0, over = false, timer;
+    const finish = v => { over = true; clearTimeout(timer); done(v); };
+    const launch = () => {
+      clearTimeout(timer);
+      if (over) return;
+      if (next >= MODELS.length) { if (!running) finish(null); return; }
+      const model = MODELS[next++]; running++;
+      timer = setTimeout(launch, 15000);
+      write(model, body, Math.max(5000, 110000 - (Date.now() - start))).then(r => { if (!over) finish({ ...r, model }); }, e => {
+        running--; errors.push({ model, status: e.status || 0, text: e.message }); console.error(model, e.status || e.name, e.message);
+        launch();
       });
-    } catch (e) {
-      last = e; console.error(model, e.status || e.name, e.message);
-      if (e.status === 401 || e.status === 403 || /api key/i.test(e.message)) return fail(502, "Google rejected the API key. Check GEMINI_API_KEY in Vercel, then redeploy.");
-    }
+    };
+    launch();
+  });
+  if (win) {
+    const answer = win.text.replace(/\[([^\]]+)\]\(https?:[^)]*\)/g, "$1").replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (m, l) => l.split(",").map(Number).filter(n => sources[n - 1]).map(n => `[${n}]`).join(""));
+    if (win.cut) warning = (warning + " The answer reached the length limit. Ask it to continue.").trim();
+    return res.status(200).json({
+      answer, model: win.model, warning,
+      sources: sources.map((s, n) => ({ n: n + 1, title: s.title, url: s.url, cited: answer.includes(`[${n + 1}]`) })),
+      notes: notes.slice(0, 4).map(n => ({ title: n.h, url: n.u }))
+    });
   }
-  if (last?.status === 429) return fail(429, "The free Gemini limit has been reached. Wait a minute and try again. The daily limit resets at midnight Pacific time.");
-  return fail(502, "The AI service did not answer in time. Try again.");
+  if (errors.some(e => e.status === 401 || e.status === 403 || /api key/i.test(e.text))) return fail(502, "Google rejected the API key. Check GEMINI_API_KEY in Vercel, then redeploy. Google said: " + errors[0].text.slice(0, 200));
+  const why = { 0: "no reply in time", 400: "request refused", 404: "model not available", 429: "free limit reached", 500: "Google error", 502: "empty answer", 503: "too busy" };
+  const list = errors.map(e => `${e.model}: ${why[e.status] || "error"}${e.status ? ` (${e.status})` : ""}`).join("; ");
+  const other = errors.find(e => ![0, 429, 502, 503].includes(e.status));
+  return fail(502, `No Gemini model answered. ${list}.` + (other ? ` Google said: ${other.text.slice(0, 200)}` : errors.every(e => e.status === 429) ? " The daily limit resets at midnight Pacific time." : " Try again in a minute."));
 };
