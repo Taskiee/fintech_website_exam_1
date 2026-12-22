@@ -43,7 +43,7 @@ blurb = {"Fintech foundations": "What changed, and who it threatens.", "Platform
  "Business analysis": "Sessions 10 to 18, with worked examples.", "Answer guides": "Turn knowledge into marks.", "Reference": "Figures and definitions."}
 
 NAV = [("Home", "index.html"), ("Index", "topic-index.html"), ("Answer guide", "topics/answer-structure.html"), ("Current topics", "topic-index.html#current-topics-2026"), ("Questions", "topics/question-bank.html"), ("Key figures", "topics/key-figures.html"), ("Glossary", "topics/glossary.html"), ("Disclosure demo", "index.html#ask")]
-MODES = [("auto", "Auto"), ("light", "Light"), ("dark", "Dark"), ("night", "Night")]
+MODES = [("light", "Light"), ("dark", "Dark"), ("night", "Night"), ("auto", "Auto")]
 ACCENTS = [("teal", "Teal"), ("blue", "Blue"), ("green", "Green"), ("plum", "Plum"), ("sand", "Sand")]
 radios = lambda name, opts: "".join(f'<label><input type="radio" name="{name}" value="{v}"><span{" class=sw data-sw=" + v if name == "accent" else ""}>{n}</span></label>' for v, n in opts)
 THEME = f'<details class="theme"><summary>Theme</summary><div class="theme-box"><fieldset><legend>Mode</legend>{radios("mode", MODES)}</fieldset><fieldset><legend>Colour</legend>{radios("accent", ACCENTS)}</fieldset></div></details>'

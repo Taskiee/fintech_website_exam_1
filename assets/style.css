@@ -1,6 +1,6 @@
 @font-face{font-family:"Libre Franklin";src:url(libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#151a1a);--soft:light-dark(#ffe9e3,#262021);--ink:light-dark(#1a1817,#f1ece8);--mute:light-dark(#5c5653,#b5aca7);--line:light-dark(#dcd3cf,#3b3b3a);--teal:light-dark(#0b6670,#6cc3cb);--band:light-dark(#0b5c65,#0d3b41);--claret:light-dark(#990f3d,#f58aa8);--mark:light-dark(#ffd9a8,#6b4310)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark],:root[data-theme=night]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff,#151a1a);--soft:light-dark(#ffe9e3,#262021);--ink:light-dark(#1a1817,#f1ece8);--mute:light-dark(#5c5653,#b5aca7);--line:light-dark(#dcd3cf,#3b3b3a);--teal:light-dark(#0b6670,#6cc3cb);--band:light-dark(#0b5c65,#0d3b41);--claret:light-dark(#990f3d,#f58aa8);--mark:light-dark(#ffd9a8,#6b4310)}
+:root[data-theme=auto]{color-scheme:light dark}:root[data-theme=dark],:root[data-theme=night]{color-scheme:dark}
 /* colour themes: light value, then dark value */
 :root[data-accent=blue]{--teal:light-dark(#1f4fb0,#8fb8ff);--band:light-dark(#1b3f8b,#172c57);--claret:light-dark(#a3400b,#ffb07a);--soft:light-dark(#e8effb,#1c212b)}
 :root[data-accent=green]{--teal:light-dark(#1f6b3a,#86cf9b);--band:light-dark(#1d5a34,#16402a);--claret:light-dark(#8a3b00,#f5b36b);--soft:light-dark(#e9f3ea,#1c2420)}
