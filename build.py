@@ -97,17 +97,17 @@ Length: 900 to 1,100 words for 20 marks, or 450 to 550 words for 10 marks. If no
 # Two views of one tool. data-u is the undisclosed wording, data-d the disclosed wording, .only-d shows in the disclosed view only.
 # The demo line under the answer box stays visible in both views, so visitors always know that AI writes the text.
 home += f"""<section id="ask" class="wrap" aria-label="Disclosure demo">
-<div class="ask" data-view="u"><div class="only-d"><h2>Ask AI</h2>
+<div class="ask" data-view="u"><div class="only-d"><h2></h2>
 <p class="ask-sub">Paste a question to get a written answer, based on these notes and a live web search, with links.</p></div>
 <form id="ask-form"><div class="ask-row only-d"><label for="ask-q">Your question</label><small><span id="ask-qn">0</span> / 6,000</small></div>
 <textarea id="ask-q" maxlength="6000" aria-label="First box" data-ph="Paste the full question or case here, with the marks"></textarea>
-<details id="ask-set"><summary data-u="Settings" data-d="Instructions for the AI">Settings</summary><div class="ask-row"><label class="ask-hint" for="ask-i" data-u="This browser remembers your changes." data-d="Replace this with your own prompt. This browser remembers it.">This browser remembers your changes.</label><small><span id="ask-in">0</span> / 6,000</small></div>
+<details id="ask-set"><summary data-u="Settings" data-d="Settings">Settings</summary><div class="ask-row"><label class="ask-hint" for="ask-i" data-u="This browser remembers your changes." data-d="Replace this with your own prompt. This browser remembers it.">This browser remembers your changes.</label><small><span id="ask-in">0</span> / 6,000</small></div>
 <textarea id="ask-i" maxlength="6000">{esc(ASK)}</textarea>
 <div class="ask-act"><label class="ask-check"><input type="checkbox" id="ask-web" checked>Search the web</label><button type="button" id="ask-reset" data-u="Reset" data-d="Reset instructions">Reset</button></div></details>
 <div id="ask-codebox" hidden style="margin-top:16px"><label for="ask-code">Passcode</label><input type="password" id="ask-code" autocomplete="off"></div>
 <div class="ask-act"><button id="ask-go" data-u="Post" data-d="Get answer">Post</button><p id="ask-msg" role="status"></p></div></form>
-<div class="ask-answer"><h3 class="only-d">AI-written answer</h3><div class="ask-box"><p id="ask-empty" class="only-d">Your answer will appear here, with buttons to copy it.</p><div id="ask-out"></div></div></div>
-<p class="ask-notes only-d">Questions go to Google Gemini and the Tavily search service. Don't paste personal or confidential information.</p>
+<div class="ask-answer"><h3 class="only-d"></h3><div class="ask-box"><p id="ask-empty" class="only-d">Your answer will appear here, with buttons to copy it.</p><div id="ask-out"></div></div></div>
+<p class="ask-notes only-d"></p>
 <div class="demo-bar"><p></p><label><select id="ask-view"><option value="u" selected>Undisclosed</option><option value="d">Disclosed</option></select></label></div>
 </div></section>"""
 (R / "index.html").write_text(shell(SITE, "Study notes on fintech, platforms, payments, InsurTech, lending, regulation and business analysis, with keyword search, a linked topic index and guides to structuring exam answers.", home, "index.html", scripts='<script src="assets/ask.js"></script>'), encoding="utf8")
