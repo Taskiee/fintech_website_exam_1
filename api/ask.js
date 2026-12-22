@@ -24,14 +24,16 @@ function findNotes(question) {
   }).filter(r => r.s > 2).sort((a, b) => b.s - a.s).filter(r => { const p = r.d.u.split("#")[0]; return (perPage[p] = (perPage[p] || 0) + 1) <= 3; }).slice(0, 8).map(r => r.d);
 }
 
+const WEAK = ["instagram.com", "facebook.com", "x.com", "twitter.com", "tiktok.com", "youtube.com", "reddit.com", "quora.com", "pinterest.com", "threads.net", "threads.com", "scribd.com"];
+const weak = u => { try { const h = new URL(u).hostname; return WEAK.some(d => h === d || h.endsWith("." + d)); } catch { return true; } };
 async function findWeb(question) {
   const r = await fetch("https://api.tavily.com/search", {
     method: "POST", signal: AbortSignal.timeout(9000),
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + process.env.TAVILY_API_KEY },
-    body: JSON.stringify({ query: question.replace(/\s+/g, " ").trim().slice(0, 380), search_depth: "basic", max_results: 6 })
+    body: JSON.stringify({ query: question.replace(/\s+/g, " ").trim().slice(0, 380), search_depth: "basic", max_results: 8, exclude_domains: WEAK })
   });
   if (!r.ok) throw new Error("search " + r.status);
-  return ((await r.json()).results || []).filter(x => /^https?:\/\//.test(x.url)).slice(0, 6)
+  return ((await r.json()).results || []).filter(x => /^https?:\/\//.test(x.url) && !weak(x.url)).slice(0, 6)
     .map(x => ({ title: String(x.title || x.url).slice(0, 160), url: x.url, text: String(x.content || "").slice(0, 1200) }));
 }
 
@@ -93,7 +95,7 @@ module.exports = async (req, res) => {
     generationConfig: { maxOutputTokens: 8192, thinkingConfig: { thinkingLevel: "low" } }
   };
 
-  // Start the first model. Start the next one as soon as a model fails, or after 15 seconds of waiting. The first answer wins.
+  // Start the first model. Start the next one as soon as a model fails, or after 10 seconds of waiting. The first answer wins.
   const errors = [];
   const win = await new Promise(done => {
     let next = 0, running = 0, over = false, timer;
@@ -103,7 +105,7 @@ module.exports = async (req, res) => {
       if (over) return;
       if (next >= MODELS.length) { if (!running) finish(null); return; }
       const model = MODELS[next++]; running++;
-      timer = setTimeout(launch, 15000);
+      timer = setTimeout(launch, 10000);
       write(model, body, Math.max(5000, 110000 - (Date.now() - start))).then(r => { if (!over) finish({ ...r, model }); }, e => {
         running--; errors.push({ model, status: e.status || 0, text: e.message }); console.error(model, e.status || e.name, e.message);
         launch();
