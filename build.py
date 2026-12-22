@@ -89,10 +89,8 @@ Use numbered headings, short paragraphs and simple English. Add one comparison t
 
 Length: 900 to 1,100 words for 20 marks, or 450 to 550 words for 10 marks. If no marks are given, treat it as 20 marks."""
 # Two views of one tool. data-u is the undisclosed wording, data-d the disclosed wording, .only-d shows in the disclosed view only.
-# The demo bar stays visible in both views, so visitors always know that AI writes the text.
+# The demo line under the answer box stays visible in both views, so visitors always know that AI writes the text.
 home += f"""<section id="ask" class="wrap" aria-label="Disclosure demo">
-<div class="demo-bar"><p><b>AI disclosure demo.</b> The same AI tool runs in both views. Your text goes to outside services.</p>
-<div class="demo-tabs" role="group" aria-label="View"><button type="button" data-view="u" aria-pressed="true">Undisclosed</button><button type="button" data-view="d" aria-pressed="false">Disclosed</button></div></div>
 <div class="ask" data-view="u"><div class="only-d"><h2>Ask AI</h2>
 <p class="ask-sub">Paste a question to get a written answer, based on these notes and a live web search, with links.</p></div>
 <form id="ask-form"><div class="ask-row only-d"><label for="ask-q">Your question</label><small><span id="ask-qn">0</span> / 6,000</small></div>
@@ -103,7 +101,9 @@ home += f"""<section id="ask" class="wrap" aria-label="Disclosure demo">
 <div id="ask-codebox" hidden style="margin-top:16px"><label for="ask-code">Passcode</label><input type="password" id="ask-code" autocomplete="off"></div>
 <div class="ask-act"><button id="ask-go" data-u="Post" data-d="Get answer">Post</button><p id="ask-msg" role="status"></p></div></form>
 <div class="ask-answer"><h3 class="only-d">AI-written answer</h3><div class="ask-box"><p id="ask-empty" class="only-d">Your answer will appear here, with buttons to copy it.</p><div id="ask-out"></div></div></div>
-<p class="ask-notes only-d">Questions go to Google Gemini and the Tavily search service. Don't paste personal or confidential information.</p></div></section>"""
+<p class="ask-notes only-d">Questions go to Google Gemini and the Tavily search service. Don't paste personal or confidential information.</p>
+<div class="demo-bar"><p><b>AI demo.</b> AI writes this text, using outside services.</p><label>View <select id="ask-view"><option value="u" selected>Undisclosed</option><option value="d">Disclosed</option></select></label></div>
+</div></section>"""
 (R / "index.html").write_text(shell(SITE, "Study notes on fintech, platforms, payments, InsurTech, lending, regulation and business analysis, with keyword search, a linked topic index and guides to structuring exam answers.", home, "index.html", scripts='<script src="assets/ask.js"></script>'), encoding="utf8")
 
 idx = f'<div class="pagehead"><div class="wrap"><h1>Index</h1><p>Every topic and section. Select a title for the page, or a section to go straight to it.</p><div class="jump">' + "".join(f'<a href="#{gid(g)}">{esc(g)}</a>' for g in groups) + '</div></div></div><div class="wrap idx">'

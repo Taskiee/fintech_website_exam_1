@@ -11,7 +11,7 @@ To view it offline, open `index.html` in a browser.
 Vercel deploys every push to `main`. It needs no build command.
 
 ## Disclosure demo
-The page opens on Undisclosed. The demo bar stays visible in both views so visitors always know that AI writes the text.
+The page opens on Undisclosed. The demo line under the answer box stays visible in both views so visitors always know that AI writes the text.
 
 Add these under Settings, Environment Variables in Vercel, then redeploy. Never put a key in this repository.
 

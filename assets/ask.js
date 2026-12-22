@@ -3,17 +3,17 @@
 const $ = id => document.getElementById(id);
 const form = $("ask-form"), q = $("ask-q"), ins = $("ask-i"), web = $("ask-web"), go = $("ask-go"), msg = $("ask-msg"), out = $("ask-out"), code = $("ask-code");
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-const panel = document.querySelector(".ask"), tabs = [...document.querySelectorAll(".demo-tabs button")];
+const panel = document.querySelector(".ask"), pick = $("ask-view");
 let view = "u", lastError = "";
 const showError = () => { if (lastError) msg.textContent = view === "d" || /passcode/i.test(lastError) ? lastError : "That did not work. Try again, or open Disclosed to see why."; };
 function setView(v) {
   view = panel.dataset.view = v;
-  for (const t of tabs) t.setAttribute("aria-pressed", t.dataset.view === v);
   for (const e of panel.querySelectorAll("[data-u]")) e.textContent = e.dataset[v];
   q.placeholder = v === "d" ? q.dataset.ph : "";
   showError();
 }
-for (const t of tabs) t.addEventListener("click", () => setView(t.dataset.view));
+pick.value = "u"; // always open on the same view, even after a refresh
+pick.addEventListener("change", () => setView(pick.value));
 const standard = ins.value, turns = [];
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 ins.value = store.get("ask-instructions") ?? standard;
