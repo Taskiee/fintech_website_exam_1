@@ -43,19 +43,25 @@ blurb = {"Fintech foundations": "What changed, and who it threatens.", "Platform
  "Business analysis": "Sessions 10 to 18, with worked examples.", "Answer guides": "Turn knowledge into marks.", "Reference": "Figures and definitions."}
 
 NAV = [("Home", "index.html"), ("Index", "topic-index.html"), ("Answer guide", "topics/answer-structure.html"), ("Current topics", "topic-index.html#current-topics-2026"), ("Questions", "topics/question-bank.html"), ("Key figures", "topics/key-figures.html"), ("Glossary", "topics/glossary.html"), ("Disclosure demo", "index.html#ask")]
+MODES = [("auto", "Auto"), ("light", "Light"), ("dark", "Dark"), ("night", "Night")]
+ACCENTS = [("teal", "Teal"), ("blue", "Blue"), ("green", "Green"), ("plum", "Plum"), ("sand", "Sand")]
+radios = lambda name, opts: "".join(f'<label><input type="radio" name="{name}" value="{v}"><span{" class=sw data-sw=" + v if name == "accent" else ""}>{n}</span></label>' for v, n in opts)
+THEME = f'<details class="theme"><summary>Theme</summary><div class="theme-box"><fieldset><legend>Mode</legend>{radios("mode", MODES)}</fieldset><fieldset><legend>Colour</legend>{radios("accent", ACCENTS)}</fieldset></div></details>'
+# Runs before the page is drawn, so the saved theme does not flash
+EARLY = '<script>try{for(const k of["theme","accent"]){const v=localStorage.getItem("site-"+k);if(v)document.documentElement.dataset[k]=v}}catch{}</script>'
 def shell(title, desc, main, url, root="", scripts=""):
     nav = "".join(f'<a href="{root}{u}"{" aria-current=page" if u == url else ""}>{n}</a>' for n, u in NAV)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="claude:search" content="{esc(desc)}"><meta name="description" content="{esc(desc)}">
-<link rel="stylesheet" href="{root}assets/style.css"></head>
+{EARLY}<link rel="stylesheet" href="{root}assets/style.css"></head>
 <body data-root="{root}"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar"><a class="brand" href="{root}index.html">{SITE}</a><nav class="main" aria-label="Main">{nav}</nav>
-<div class="find"><input type="search" id="q" aria-label="Search all topics" placeholder="Search topics" autocomplete="off"></div></div>
+<div class="find"><input type="search" id="q" aria-label="Search all topics" placeholder="Search topics" autocomplete="off"></div>{THEME}</div>
 <div id="results" hidden><div class="wrap"><p id="count" role="status"></p><ul></ul></div></div></header>
 <main id="main">{main}</main>
 <footer><div class="wrap"><p>Student study notes for the course Fintech and the Platform Economy. Summaries are in our own words; check the original readings before quoting.</p><p><a href="{root}topic-index.html">Index of all topics</a></p></div></footer>
-<script src="{root}assets/search-index.js"></script><script src="{root}assets/search.js"></script>{scripts}</body></html>"""
+<script src="{root}assets/search-index.js"></script><script src="{root}assets/search.js"></script><script src="{root}assets/theme.js"></script>{scripts}</body></html>"""
 
 for i, p in enumerate(pages):
     prev, nxt = pages[i-1] if i else None, pages[i+1] if i+1 < len(pages) else None
