@@ -93,3 +93,28 @@ footer a{color:#fff}footer p{margin:0;max-width:60ch}
 @media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:8px}.wide table{min-width:560px}.flow{grid-template-columns:1fr}.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-13px;border:6px solid transparent;border-top:9px solid var(--claret);border-bottom:0}.outline div{grid-template-columns:1fr}.stack-bar span{padding-inline:4px;font-size:.78rem}.stack-bar b{font-size:1rem}}
 @media print{header.top,footer,.toc,.pn{display:none}.page{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Ask AI: always dark */
+#ask{color-scheme:dark;padding-bottom:60px}
+.ask{background:#151a1a;color:#f1ece8;border:1.5px solid #6cc3cb;border-radius:6px;padding:26px 28px}
+.ask h2{margin:0 0 4px}.ask .ask-sub{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.ask label{font-weight:700}.ask-row{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;margin-bottom:6px}
+.ask-row small,.ask label.ask-hint{font-weight:400;color:var(--mute);font-size:.86rem}
+.ask textarea,.ask input[type=password]{display:block;width:100%;font:16px/1.55 "Libre Franklin",Arial,sans-serif;color:#f1ece8;background:#0e1212;border:1.5px solid #6f6a67;border-radius:4px;padding:12px 14px}
+.ask textarea{resize:vertical}#ask-q{min-height:150px}#ask-i{min-height:170px}
+.ask details{margin-top:16px}.ask summary{cursor:pointer;font-weight:700;padding:6px 0}
+.ask input[type=password]{height:44px;max-width:320px}
+.ask-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px}
+.ask button{font:650 .95rem "Libre Franklin",Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:4px;border:1.5px solid #6cc3cb;background:none;color:#6cc3cb;cursor:pointer}
+.ask button:hover{background:#6cc3cb22}.ask #ask-go{background:#6cc3cb;color:#10201f;font-weight:750;padding:0 26px}.ask #ask-go:hover{background:#8bd3da}.ask #ask-go:disabled{opacity:.55;cursor:wait}
+.ask .ask-check{font-weight:400;display:flex;align-items:center;gap:9px;min-height:44px}.ask-check input{width:19px;height:19px;accent-color:#6cc3cb;margin:0}
+#ask-msg{margin:0;flex:1 1 260px;color:var(--mute)}#ask-msg.ask-err{color:var(--claret);font-weight:600}
+#ask-out article{max-width:none;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);outline:0;scroll-margin-top:80px;overflow-wrap:anywhere}
+#ask-out article p,#ask-out article li{max-width:none}
+.ask-asked{font-weight:700;white-space:pre-wrap;margin:0 0 12px;max-height:7.5em;overflow:auto;color:var(--mute)}
+.ask-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.ask-body h3{font-size:1.25rem}.ask-body>:first-child{margin-top:0}
+.ask h4{margin:1.3rem 0 .4rem;font-size:1.02rem}
+.ask-src{padding-left:26px;margin:0}.ask-src li{margin-bottom:8px}.ask-src small{display:block;color:var(--mute);font-size:.84rem}
+.ask-notes{font-size:.92rem;color:var(--mute);margin:14px 0 0}
+@media(max-width:600px){.ask{padding:18px 16px}.ask #ask-go{width:100%}#ask-msg{flex-basis:100%}#ask-msg:empty{display:none}}
