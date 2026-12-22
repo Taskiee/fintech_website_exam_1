@@ -3,6 +3,17 @@
 const $ = id => document.getElementById(id);
 const form = $("ask-form"), q = $("ask-q"), ins = $("ask-i"), web = $("ask-web"), go = $("ask-go"), msg = $("ask-msg"), out = $("ask-out"), code = $("ask-code");
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+const panel = document.querySelector(".ask"), tabs = [...document.querySelectorAll(".demo-tabs button")];
+let view = "u", lastError = "";
+const showError = () => { if (lastError) msg.textContent = view === "d" || /passcode/i.test(lastError) ? lastError : "That did not work. Try again, or open Disclosed to see why."; };
+function setView(v) {
+  view = panel.dataset.view = v;
+  for (const t of tabs) t.setAttribute("aria-pressed", t.dataset.view === v);
+  for (const e of panel.querySelectorAll("[data-u]")) e.textContent = e.dataset[v];
+  q.placeholder = v === "d" ? q.dataset.ph : "";
+  showError();
+}
+for (const t of tabs) t.addEventListener("click", () => setView(t.dataset.view));
 const standard = ins.value, turns = [];
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 ins.value = store.get("ask-instructions") ?? standard;
@@ -74,7 +85,7 @@ function add(question, r) {
     + (used.length ? `<h4>Web sources</h4><ol class="ask-src">${links(used)}</ol>` : "")
     + (rest.length ? `<details><summary>${rest.length} more web result${rest.length > 1 ? "s" : ""}, not cited</summary><ol class="ask-src">${links(rest)}</ol></details>` : "")
     + (r.notes.length ? `<p class="ask-notes">Related notes: ${r.notes.map(n => `<a href="${esc(n.url)}">${esc(n.title)}</a>`).join(", ")}</p>` : "")
-    + `<p class="ask-notes">Written by ${esc(r.model)}. Check facts and links before you rely on them.</p>`;
+    + `<p class="ask-notes only-d">Written by AI (${esc(r.model)}). Check facts and links before you rely on them.</p>`;
   const [withLinks, only] = a.querySelectorAll(".ask-tools button");
   const body = a.querySelector(".ask-body").innerHTML, bare = body.replace(/\s?<a [^>]*>\[\d+\]<\/a>/g, "");
   const srcText = used.map(s => `[${s.n}] ${s.title}: ${s.url}`).join("\n");
@@ -91,21 +102,21 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   if (busy) return;
   const question = q.value.trim();
-  if (!question) { msg.textContent = "Type a question first."; q.focus(); return; }
-  busy = true; go.disabled = true; msg.className = "";
-  const t0 = Date.now(), tick = () => msg.textContent = `Writing the answer… ${Math.round((Date.now() - t0) / 1000)} s. This can take up to a minute.`;
+  if (!question) { msg.textContent = view === "d" ? "Type a question first." : "The first box is empty."; q.focus(); return; }
+  busy = true; go.disabled = true; msg.className = ""; lastError = "";
+  const t0 = Date.now(), tick = () => msg.textContent = `${view === "d" ? "Writing the answer" : "Working"}… ${Math.round((Date.now() - t0) / 1000)} s. This can take up to a minute.`;
   tick(); const timer = setInterval(tick, 1000);
   let r, err = "";
   try {
     const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, instructions: ins.value, web: web.checked, passcode: code.value, history: turns.slice(-2) }) });
     r = await res.json().catch(() => null);
     if (!res.ok || !r) {
-      err = r?.error || (res.status === 404 ? "Ask AI works on the live site only." : "Something went wrong. Try again.");
+      err = r?.error || (res.status === 404 ? "This works on the live site only." : "Something went wrong. Try again.");
       if (r?.passcode) { $("ask-codebox").hidden = false; code.focus(); }
     }
   } catch { err = "No connection. Check your internet and try again."; }
   clearInterval(timer); busy = false; go.disabled = false;
-  if (err) { msg.className = "ask-err"; msg.textContent = err; return; }
+  if (err) { msg.className = "ask-err"; lastError = err; showError(); return; }
   store.set("ask-passcode", code.value || null);
   msg.textContent = r.warning || "";
   turns.push({ q: question, a: r.answer });

@@ -1,6 +1,6 @@
 # Finwise Notes: fintech and platform economy study site
 
-A static study website with keyword search, a linked topic index and answer-structure guides. The Ask AI box on the home page uses one small Vercel function, `api/ask.js`.
+A static study website with keyword search, a linked topic index and answer-structure guides. The disclosure demo on the home page (one AI tool, shown with and without AI labels) uses one small Vercel function, `api/ask.js`.
 
 ## View it
 Live site: https://finwisenotes.vercel.app
@@ -10,7 +10,9 @@ To view it offline, open `index.html` in a browser.
 ## Publish
 Vercel deploys every push to `main`. It needs no build command.
 
-## Ask AI
+## Disclosure demo
+The page opens on Undisclosed. The demo bar stays visible in both views so visitors always know that AI writes the text.
+
 Add these under Settings, Environment Variables in Vercel, then redeploy. Never put a key in this repository.
 
 | Name | Needed | Purpose |

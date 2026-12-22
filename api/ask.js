@@ -69,10 +69,10 @@ module.exports = async (req, res) => {
   const start = Date.now();
   const fail = (code, error, extra) => res.status(code).json({ error, ...extra });
   res.setHeader("Cache-Control", "no-store");
-  if (req.method !== "POST") return fail(405, "Send a question from the Ask AI box.");
+  if (req.method !== "POST") return fail(405, "Send a question from the home page.");
   let b; try { b = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {}; } catch { return fail(400, "The request could not be read."); }
   const question = String(b.question || "").trim(), instructions = String(b.instructions || "").trim();
-  if (process.env.ASK_PASSCODE && String(b.passcode || "") !== process.env.ASK_PASSCODE) return fail(401, b.passcode ? "That passcode is not right." : "Enter the passcode to use Ask AI.", { passcode: true });
+  if (process.env.ASK_PASSCODE && String(b.passcode || "") !== process.env.ASK_PASSCODE) return fail(401, b.passcode ? "That passcode is not right." : "Enter the passcode.", { passcode: true });
   if (!process.env.GEMINI_API_KEY) return fail(503, "Ask AI is not switched on yet. Add GEMINI_API_KEY in Vercel, then redeploy.");
   if (!question) return fail(400, "Type a question first.");
   if (question.length > LIMIT.question || instructions.length > LIMIT.instructions) return fail(400, "Keep the question and the instructions under 6,000 characters each.");
