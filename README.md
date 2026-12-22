@@ -1,9 +1,9 @@
-# Fintech and Platform Economy: study site
+# Finwise Notes: fintech and platform economy study site
 
 A static study website with keyword search, a linked topic index and answer-structure guides. It needs no server.
 
 ## View it
-Live site: https://fintechwebsiteexam1.vercel.app
+Live site: https://finwisenotes.vercel.app
 
 To view it offline, open `index.html` in a browser.
 

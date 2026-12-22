@@ -1,7 +1,7 @@
 """Builds the site from content/*.md.   pip install markdown   then   python build.py"""
 import re, json, html, pathlib, markdown
 R = pathlib.Path(__file__).parent
-SITE = "Fintech and Platform Economy"
+SITE = "Finwise Notes"
 esc = html.escape
 strip = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 inline = lambda s: re.sub(r"^<p>|</p>$", "", markdown.markdown(s))
